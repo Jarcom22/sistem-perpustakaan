@@ -45,7 +45,7 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
     const [rows] = await db.query('SELECT * FROM anggota WHERE id = ?', [result.insertId]);
     res.status(201).json({ message: 'Anggota berhasil ditambahkan.', data: rows[0] });
   } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Kode anggota sudah terdaftar.' });
     }
     console.error('Error POST /api/anggota:', err);
@@ -74,7 +74,7 @@ router.put('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
     const [rows] = await db.query('SELECT * FROM anggota WHERE id = ?', [req.params.id]);
     res.json({ message: 'Data anggota berhasil diperbarui.', data: rows[0] });
   } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Kode anggota sudah digunakan.' });
     }
     console.error('Error PUT /api/anggota/:id:', err);

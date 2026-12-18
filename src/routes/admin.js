@@ -117,7 +117,7 @@ router.post('/pengguna', requireRole('admin'), async (req, res) => {
     res.status(201).json({ message: 'Pengguna berhasil ditambahkan.' });
   } catch (err) {
     if (conn) await conn.rollback();
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Username, email, atau kode anggota sudah terdaftar.' });
     }
     console.error('Error POST /api/admin/pengguna:', err);

@@ -116,7 +116,7 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
     res.status(201).json({ message: 'Buku dan eksemplar berhasil ditambahkan.', data: inserted[0] });
   } catch (err) {
     await conn.rollback();
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Kode buku sudah terdaftar.' });
     }
     console.error('Error POST /api/buku:', err);
@@ -228,7 +228,7 @@ router.put('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
     res.json({ message: 'Data buku berhasil diperbarui.', data: updated[0] });
   } catch (err) {
     await conn.rollback();
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Kode buku sudah digunakan buku lain.' });
     }
     console.error('Error PUT /api/buku/:id:', err);
@@ -247,7 +247,7 @@ router.delete('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
     }
     res.json({ message: 'Buku berhasil dihapus.' });
   } catch (err) {
-    if (err.code === 'ER_ROW_IS_REFERENCED_2') {
+    if ((err.code === 'ER_ROW_IS_REFERENCED_2' || err.code === '23503')) {
       return res.status(400).json({
         error: 'Buku tidak dapat dihapus karena eksemplarnya memiliki riwayat peminjaman.',
       });

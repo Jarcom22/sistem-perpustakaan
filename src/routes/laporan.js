@@ -9,13 +9,13 @@ router.get('/', requireRole('pustakawan', 'admin'), async (req, res) => {
   try {
     const [[bukuStat]] = await db.query('SELECT COUNT(*) AS total_judul FROM buku');
     const [[eksemplarStat]] = await db.query(
-      "SELECT COUNT(*) AS total_eksemplar, SUM(status = 'tersedia') AS tersedia, SUM(status = 'dipinjam') AS dipinjam FROM eksemplar"
+      "SELECT COUNT(*) AS total_eksemplar, COUNT(*) FILTER (WHERE status = 'tersedia') AS tersedia, COUNT(*) FILTER (WHERE status = 'dipinjam') AS dipinjam FROM eksemplar"
     );
     const [[anggotaStat]] = await db.query(
-      "SELECT COUNT(*) AS total_anggota, SUM(status = 'aktif') AS aktif FROM anggota"
+      "SELECT COUNT(*) AS total_anggota, COUNT(*) FILTER (WHERE status = 'aktif') AS aktif FROM anggota"
     );
     const [[pinjamStat]] = await db.query(
-      "SELECT COUNT(*) AS total_transaksi, SUM(status = 'dipinjam') AS sedang_dipinjam FROM peminjaman"
+      "SELECT COUNT(*) AS total_transaksi, COUNT(*) FILTER (WHERE status = 'dipinjam') AS sedang_dipinjam FROM peminjaman"
     );
     const [[dendaStat]] = await db.query(
       'SELECT COALESCE(SUM(total_denda), 0) AS total_denda FROM denda'

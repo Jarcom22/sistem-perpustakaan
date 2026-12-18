@@ -1,7 +1,7 @@
 {
   "name": "sistem-perpustakaan",
   "version": "1.0.0",
-  "description": "",
+  "description": "Sistem Informasi Perpustakaan (Express + Supabase/Postgres)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -14,6 +14,7 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "pg": "^8.16.0",
     "mysql2": "^3.27.0"
   }
 }

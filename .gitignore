@@ -1,5 +1,6 @@
 ﻿node_modules/
 .env
+.env.local
 server.err.log
 server.out.log
 npm-debug.log*
@@ -7,3 +8,5 @@ npm-debug.log*
 tunnel.out.log
 tunnel.err.log
 .vercel
+vercel.out.log
+vercel.err.log

@@ -80,7 +80,7 @@ router.post('/register', async (req, res) => {
     res.status(201).json({ message: 'Pendaftaran akun berhasil. Silakan login.' });
   } catch (err) {
     await conn.rollback();
-    if (err.code === 'ER_DUP_ENTRY') {
+    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
       return res.status(409).json({ error: 'Username atau email sudah terdaftar.' });
     }
     console.error('Error POST /api/auth/register:', err);
