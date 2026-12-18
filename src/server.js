@@ -61,7 +61,11 @@ async function seedDefaultAccounts() {
   }
 }
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Server Sistem Perpustakaan berjalan di http://127.0.0.1:${PORT}`);
-  seedDefaultAccounts();
-});
+module.exports = app;
+
+if (require.main === module) {
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(`Server Sistem Perpustakaan berjalan di http://127.0.0.1:${PORT}`);
+    seedDefaultAccounts();
+  });
+}
