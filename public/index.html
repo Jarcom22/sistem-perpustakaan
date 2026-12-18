@@ -1,0 +1,749 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Informasi Perpustakaan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2315141a'/%3E%3Cpath d='M5 5h5a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H5zM19 5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=19" />
+</head>
+<body>
+  <div id="landingPage">
+  <section class="lq hero" id="beranda">
+    <canvas class="lq-canvas" aria-hidden="true"></canvas>
+
+    <header class="lq-bar">
+      <a class="lq-brand" href="index.html" aria-label="Sistem Informasi Perpustakaan">
+        <span class="lq-brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="lq-brand-text">
+          <strong>Perpustakaan</strong>
+          <span class="subtitle" id="roleSubtitle">Mode Tamu ? Katalog Publik</span>
+        </span>
+      </a>
+
+      <nav class="lq-links" aria-label="Navigasi utama">
+        <button type="button" class="lq-link" data-hero-tab="katalog">Katalog</button>
+        <button type="button" class="lq-link" data-hero-tab="riwayat">Riwayat</button>
+        <button type="button" class="lq-link" data-hero-tab="peminjaman">Peminjaman</button>
+        <button type="button" class="lq-link" data-hero-tab="laporan">Laporan</button>
+      </nav>
+
+      <div class="lq-actions" id="authActions">
+        <button id="btnOpenLogin" class="btn btn-light">Login</button>
+        <button id="btnOpenRegister" class="btn btn-ghost">Daftar Akun</button>
+      </div>
+    </header>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Koleksi perpustakaan digital</p>
+        <h1 class="hero-title">Temukan.<br />Pinjam.<br /><span class="hero-title-accent">Nikmati.</span></h1>
+        <p class="hero-desc">Satu ruang untuk menjelajah koleksi, meminjam buku, dan melacak riwayat bacaan ? rapi, cepat, dan mudah dipakai.</p>
+        <div class="lq-cta hero-cta">
+          <button type="button" class="lq-btn lq-btn-primary" id="heroCtaLogin">Masuk Anggota</button>
+          <button type="button" class="lq-btn lq-btn-secondary" id="heroCtaKatalog">Lihat Katalog Buku</button>
+        </div>
+        <div class="hero-proof">
+          <div class="hero-proof-avatars" aria-hidden="true">
+            <span class="av" style="background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=80&q=70&auto=format&fit=crop')"></span>
+            <span class="av" style="background-image:url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=80&q=70&auto=format&fit=crop')"></span>
+            <span class="av" style="background-image:url('https://images.unsplash.com/photo-1474932430478-367dbb6832c1?w=80&q=70&auto=format&fit=crop')"></span>
+          </div>
+          <p class="hero-proof-text"><strong>Koleksi nyata,</strong> siap dipinjam kapan saja.</p>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-label="Pratinjau koleksi">
+        <div class="showcase-head">
+          <span class="showcase-label">Sorotan koleksi</span>
+          <div class="showcase-pills">
+            <button type="button" class="pill active" data-pill="Fiksi">Fiksi</button>
+            <button type="button" class="pill" data-pill="Teknologi">Teknologi</button>
+            <button type="button" class="pill" data-pill="Sains">Sains</button>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="show-card" data-category="Fiksi">
+            <div class="show-card-media">
+              <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=75&auto=format&fit=crop" alt="Buku di atas meja" loading="lazy" />
+              <div class="show-card-after">
+                <span class="show-card-tag">Fiksi</span>
+                <p class="show-card-quote">"Cerita yang membuatmu lupa waktu."</p>
+                <span class="show-card-meta">Tersedia untuk dipinjam</span>
+              </div>
+            </div>
+            <div class="show-card-foot">
+              <span class="show-card-name">Novel & Sastra</span>
+              <span class="show-card-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="show-card" data-category="Teknologi">
+            <div class="show-card-media">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600&q=75&auto=format&fit=crop" alt="Kode pemrograman di layar" loading="lazy" />
+              <div class="show-card-after">
+                <span class="show-card-tag tag-cool">Teknologi</span>
+                <p class="show-card-quote">"Skill baru, satu bab dalam satu malam."</p>
+                <span class="show-card-meta">Update koleksi terbaru</span>
+              </div>
+            </div>
+            <div class="show-card-foot">
+              <span class="show-card-name">Komputer & Teknologi</span>
+              <span class="show-card-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="show-card" data-category="Sains">
+            <div class="show-card-media">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=75&auto=format&fit=crop" alt="Ilustrasi sains dan alam semesta" loading="lazy" />
+              <div class="show-card-after">
+                <span class="show-card-tag tag-warm">Sains</span>
+                <p class="show-card-quote">"Pahami dunia, mulai dari halaman pertama."</p>
+                <span class="show-card-meta">Untuk rasa ingin tahu</span>
+              </div>
+            </div>
+            <div class="show-card-foot">
+              <span class="show-card-name">Sains & Pengetahuan</span>
+              <span class="show-card-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section" aria-label="Cara kerja">
+    <div class="container how-inner">
+      <div class="how-head">
+        <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Cara kerja</p>
+        <h2 class="how-title">Pinjam buku dalam<br />tiga langkah mudah.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <span class="how-num">01</span>
+          <h3>Jelajahi koleksi</h3>
+          <p>Cari judul, penulis, atau kategori dari katalog yang selalu diperbarui.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-num">02</span>
+          <h3>Pilih & pinjam</h3>
+          <p>Masuk sebagai anggota, pilih buku yang tersedia, dan ajukan peminjaman.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-num">03</span>
+          <h3>Baca & kembalikan</h3>
+          <p>Lacak jatuh tempo dan riwayat pinjamanmu langsung dari satu tempat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div id="appPage">
+  <header class="catalog-topbar hidden">
+    <div class="container catalog-topbar-inner">
+      <a class="catalog-brand" href="index.html" aria-label="Beranda">
+        <span class="lq-brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="catalog-brand-text">
+          <strong>Perpustakaan</strong>
+          <span id="catalogPageLabel">Dasbor</span>
+        </span>
+      </a>
+      <div class="catalog-topbar-actions" id="catalogAuthActions"></div>
+    </div>
+  </header>
+  <nav class="nav-wrap hidden">
+    <div class="container">
+      <div class="nav-tabs" id="navTabs">
+        <button class="tab-btn active" data-tab="katalog">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Katalog Buku
+        </button>
+        <button class="tab-btn hidden" data-tab="riwayat" data-roles="anggota">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Riwayat Pinjaman
+        </button>
+        <button class="tab-btn hidden" data-tab="peminjaman" data-roles="pustakawan,admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Peminjaman
+        </button>
+        <button class="tab-btn hidden" data-tab="pengembalian" data-roles="pustakawan,admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Pengembalian &amp; Denda
+        </button>
+        <button class="tab-btn hidden" data-tab="anggota" data-roles="pustakawan,admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Kelola Anggota
+        </button>
+        <button class="tab-btn hidden" data-tab="laporan" data-roles="pustakawan,admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Laporan
+        </button>
+        <button class="tab-btn hidden" data-tab="admin" data-roles="admin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Admin
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content" id="app">
+    <div id="alertBanner" class="alert hidden"></div>
+
+    <!-- TAB: KATALOG BUKU -->
+    <section id="tab-katalog" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Katalog Buku</h2>
+          <p class="panel-desc">Jelajahi koleksi buku perpustakaan kami.</p>
+        </div>
+        <button id="btnTambahBuku" class="btn btn-primary hidden" data-roles="pustakawan,admin">+ Tambah Buku</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchBuku" placeholder="Cari kode buku, judul, penulis, atau penerbit..." />
+        </div>
+        <div class="filter-box">
+          <select id="kategoriFilter">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Fiksi">Fiksi</option>
+            <option value="Sastra">Sastra</option>
+            <option value="Teknologi">Teknologi</option>
+            <option value="Pengembangan Diri">Pengembangan Diri</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="Sains">Sains</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <p id="bukuCount" class="result-count"></p>
+      <div id="bukuGrid" class="book-grid">
+        <div class="loading-state"><span class="spinner"></span><span>Memuat katalog buku...</span></div>
+      </div>
+    </section>
+
+    <!-- TAB: RIWAYAT PINJAMAN (ANGGOTA) -->
+    <section id="tab-riwayat" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Riwayat Pinjaman Saya</h2>
+          <p class="panel-desc">Pantau status peminjaman dan denda Anda.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode Pinjam</th>
+                <th>Judul Buku</th>
+                <th>Eksemplar</th>
+                <th>Tgl Pinjam</th>
+                <th>Jatuh Tempo</th>
+                <th>Tgl Kembali</th>
+                <th>Status</th>
+                <th>Denda</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="riwayatTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PEMINJAMAN (PUSTAKAWAN / ADMIN) -->
+    <section id="tab-peminjaman" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Proses Peminjaman Buku</h2>
+          <p class="panel-desc">Catat peminjaman baru dan kelola transaksi aktif.</p>
+        </div>
+      </div>
+      <div class="card form-card">
+        <form id="formPeminjaman" class="form-grid">
+          <div class="form-group">
+            <label for="pinjamAnggota">Pilih Anggota *</label>
+            <select id="pinjamAnggota" required></select>
+          </div>
+          <div class="form-group">
+            <label for="pinjamEksemplar">Pilih Eksemplar Tersedia *</label>
+            <select id="pinjamEksemplar" required></select>
+          </div>
+          <div class="form-group full text-right">
+            <button type="submit" class="btn btn-primary">Proses &amp; Simpan Peminjaman</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="buktiPinjamCard" class="card receipt-card hidden">
+        <div class="panel-header receipt-header">
+          <h3>Bukti Peminjaman</h3>
+          <button onclick="window.print()" class="btn btn-secondary btn-sm">Cetak Bukti</button>
+        </div>
+        <div id="buktiPinjamDetail" class="receipt-body"></div>
+      </div>
+
+      <div class="section-title">
+        <h3>Transaksi Peminjaman Aktif</h3>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Anggota</th>
+                <th>Judul Buku</th>
+                <th>Eksemplar</th>
+                <th>Tgl Pinjam</th>
+                <th>Jatuh Tempo</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pinjamAktifBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PENGEMBALIAN & DENDA -->
+    <section id="tab-pengembalian" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Proses Pengembalian &amp; Denda</h2>
+          <p class="panel-desc">Hitung keterlambatan dan denda pengembalian buku.</p>
+        </div>
+      </div>
+      <div class="card form-card">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="kembaliTransaksi">Pilih Transaksi Peminjaman Aktif *</label>
+            <select id="kembaliTransaksi"></select>
+          </div>
+        </div>
+        <div id="rincianKembaliBox" class="return-detail hidden">
+          <div class="return-info-grid">
+            <div class="return-info-item">
+              <span class="info-label">Anggota</span>
+              <span id="rkAnggota" class="info-value"></span>
+            </div>
+            <div class="return-info-item">
+              <span class="info-label">Buku</span>
+              <span id="rkBuku" class="info-value"></span>
+            </div>
+            <div class="return-info-item">
+              <span class="info-label">Jatuh Tempo</span>
+              <span id="rkJatuhTempo" class="info-value"></span>
+            </div>
+            <div class="return-info-item">
+              <span class="info-label">Hari Terlambat</span>
+              <span class="info-value"><span id="rkTerlambat"></span> hari</span>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:16px;">
+            <div class="form-group">
+              <label for="rkKondisi">Kondisi Buku</label>
+              <select id="rkKondisi">
+                <option value="baik">Baik (Tidak ada denda kondisi)</option>
+                <option value="rusak">Rusak</option>
+                <option value="hilang">Hilang</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Total Denda</label>
+              <div id="rkTotalDenda" class="denda-total">Rp 0</div>
+            </div>
+          </div>
+          <div class="text-right" style="margin-top:18px;">
+            <button id="btnProsesKembali" class="btn btn-primary">Konfirmasi Pengembalian &amp; Bayar Denda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: KELOLA ANGGOTA -->
+    <section id="tab-anggota" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Kelola Data Anggota</h2>
+          <p class="panel-desc">Daftar anggota terdaftar di perpustakaan.</p>
+        </div>
+        <button id="btnTambahAnggota" class="btn btn-primary">+ Tambah Anggota</button>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>No HP</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="anggotaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: LAPORAN -->
+    <section id="tab-laporan" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Laporan Perpustakaan</h2>
+          <p class="panel-desc">Ringkasan koleksi, sirkulasi, dan denda.</p>
+        </div>
+        <button onclick="window.print()" class="btn btn-secondary">Cetak Laporan</button>
+      </div>
+      <div class="stats-grid" id="laporanStats"></div>
+      <div class="section-title">
+        <h3>Riwayat Denda</h3>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode Pinjam</th>
+                <th>Anggota</th>
+                <th>Buku</th>
+                <th>Terlambat</th>
+                <th>Total Denda</th>
+                <th>Status Bayar</th>
+              </tr>
+            </thead>
+            <tbody id="laporanDendaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ADMIN -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Aturan Perpustakaan</h2>
+          <p class="panel-desc">Atur batas pinjam, durasi, dan tarif denda.</p>
+        </div>
+      </div>
+      <div class="card form-card">
+        <form id="formAturan" class="form-grid">
+          <div class="form-group">
+            <label for="atMaksPinjam">Maksimal Pinjam (Buku)</label>
+            <input type="number" id="atMaksPinjam" min="1" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="atLamaPinjam">Lama Pinjam (Hari)</label>
+            <input type="number" id="atLamaPinjam" min="1" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="atTarifDenda">Tarif Denda / Hari (Rp)</label>
+            <input type="number" id="atTarifDenda" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="atDendaRusak">Denda Buku Rusak (Rp)</label>
+            <input type="number" id="atDendaRusak" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="atDendaHilang">Denda Buku Hilang (Rp)</label>
+            <input type="number" id="atDendaHilang" min="0" step="1" required />
+          </div>
+          <div class="form-group full text-right">
+            <button type="submit" class="btn btn-primary">Simpan Aturan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-header">
+        <div>
+          <h2>Kelola Pengguna</h2>
+          <p class="panel-desc">Kelola akun dan peran pengguna sistem.</p>
+        </div>
+        <button id="btnTambahPengguna" class="btn btn-primary">+ Tambah Pengguna</button>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Nama Lengkap</th>
+                <th>Email</th>
+                <th>Peran</th>
+                <th>Status</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="penggunaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Â© 2026 Sistem Informasi Perpustakaan</span>
+      <span>Kelola koleksi, anggota, dan sirkulasi dengan mudah.</span>
+    </div>
+  </footer>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Login Sistem</h2>
+          <p class="modal-desc">Masuk untuk mengakses fitur sesuai peran Anda.</p>
+        </div>
+        <button class="btn-icon" onclick="closeAllModals()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="loginIdentifier">Username atau Email</label>
+          <input type="text" id="loginIdentifier" placeholder="admin / pustakawan / anggota" required />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="loginPassword">Kata Sandi</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan kata sandi" required />
+        </div>
+        <div class="demo-box">
+          <span class="demo-label">Akun demo</span>
+          <div class="demo-chips">
+            <code class="cred-chip">admin / admin123</code>
+            <code class="cred-chip">pustakawan / pustakawan123</code>
+            <code class="cred-chip">anggota / anggota123</code>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeAllModals()">Batal</button>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTER -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-md">
+      <div class="modal-header">
+        <div>
+          <h2>Daftar Akun Anggota</h2>
+          <p class="modal-desc">Buat akun untuk mulai meminjam buku.</p>
+        </div>
+        <button class="btn-icon" onclick="closeAllModals()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="registerForm" class="form-grid">
+        <div class="form-group full">
+          <label for="regNama">Nama Lengkap *</label>
+          <input type="text" id="regNama" required />
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Username *</label>
+          <input type="text" id="regUsername" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email *</label>
+          <input type="email" id="regEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Kata Sandi *</label>
+          <input type="password" id="regPassword" required />
+        </div>
+        <div class="form-group">
+          <label for="regHp">No. HP</label>
+          <input type="text" id="regHp" />
+        </div>
+        <div class="modal-footer full">
+          <button type="button" class="btn btn-secondary" onclick="closeAllModals()">Batal</button>
+          <button type="submit" class="btn btn-primary">Daftar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL BUKU -->
+  <div id="bukuModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="bukuModalTitle">Tambah Buku</h2>
+        <button class="btn-icon" onclick="closeAllModals()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="bukuForm" class="form-grid">
+        <input type="hidden" id="bukuId" />
+        <div class="form-group">
+          <label for="kode_buku">Kode Buku *</label>
+          <input type="text" id="kode_buku" required />
+        </div>
+        <div class="form-group">
+          <label for="tahun_terbit">Tahun Terbit *</label>
+          <input type="number" id="tahun_terbit" min="1800" max="2100" step="1" required />
+        </div>
+        <div class="form-group full">
+          <label for="judul">Judul Buku *</label>
+          <input type="text" id="judul" required />
+        </div>
+        <div class="form-group">
+          <label for="penulis">Penulis *</label>
+          <input type="text" id="penulis" required />
+        </div>
+        <div class="form-group">
+          <label for="penerbit">Penerbit *</label>
+          <input type="text" id="penerbit" required />
+        </div>
+        <div class="form-group">
+          <label for="kategori">Kategori *</label>
+          <select id="kategori" required>
+            <option value="Fiksi">Fiksi</option>
+            <option value="Sastra">Sastra</option>
+            <option value="Teknologi">Teknologi</option>
+            <option value="Pengembangan Diri">Pengembangan Diri</option>
+            <option value="Sejarah">Sejarah</option>
+            <option value="Sains">Sains</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stok">Stok / Jumlah Eksemplar *</label>
+          <input type="number" id="stok" min="0" step="1" value="1" required />
+        </div>
+        <div class="form-group full">
+          <label for="cover_url">URL Gambar Sampul (Opsional)</label>
+          <input type="text" id="cover_url" placeholder="https://..." />
+        </div>
+        <div class="modal-footer full">
+          <button type="button" class="btn btn-secondary" onclick="closeAllModals()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ANGGOTA -->
+  <div id="anggotaModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="anggotaModalTitle">Tambah Anggota</h2>
+        <button class="btn-icon" onclick="closeAllModals()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="anggotaForm" class="form-grid">
+        <input type="hidden" id="anggotaId" />
+        <div class="form-group">
+          <label for="angKode">Kode Anggota *</label>
+          <input type="text" id="angKode" required />
+        </div>
+        <div class="form-group">
+          <label for="angStatus">Status</label>
+          <select id="angStatus">
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="angNama">Nama Lengkap *</label>
+          <input type="text" id="angNama" required />
+        </div>
+        <div class="form-group">
+          <label for="angEmail">Email *</label>
+          <input type="email" id="angEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="angHp">No HP</label>
+          <input type="text" id="angHp" />
+        </div>
+        <div class="modal-footer full">
+          <button type="button" class="btn btn-secondary" onclick="closeAllModals()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PENGGUNA (ADMIN) -->
+  <div id="penggunaModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-md">
+      <div class="modal-header">
+        <h2>Tambah Pengguna</h2>
+        <button class="btn-icon" onclick="closeAllModals()" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="penggunaForm" class="form-grid">
+        <div class="form-group full">
+          <label for="usrNama">Nama Lengkap *</label>
+          <input type="text" id="usrNama" required />
+        </div>
+        <div class="form-group">
+          <label for="usrUsername">Username *</label>
+          <input type="text" id="usrUsername" required />
+        </div>
+        <div class="form-group">
+          <label for="usrEmail">Email *</label>
+          <input type="email" id="usrEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="usrPassword">Kata Sandi *</label>
+          <input type="password" id="usrPassword" required />
+        </div>
+        <div class="form-group">
+          <label for="usrRole">Peran</label>
+          <select id="usrRole">
+            <option value="pustakawan">Pustakawan</option>
+            <option value="admin">Admin</option>
+            <option value="anggota">Anggota</option>
+          </select>
+        </div>
+        <div class="modal-footer full">
+          <button type="button" class="btn btn-secondary" onclick="closeAllModals()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRANSISI LOGIN / LOGOUT -->
+  <div id="authTransition" class="auth-transition" aria-hidden="true">
+    <div class="auth-transition-inner">
+      <span class="auth-transition-spinner"></span>
+      <span class="auth-transition-text" id="authTransitionText">Memproses...</span>
+    </div>
+  </div>
+
+  <script src="app.js?v=16"></script>
+  <script src="liquid-glass.js?v=3"></script>
+</body>
+</html>
+
+
+
+
+
