@@ -15,7 +15,7 @@ const laporanRoutes = require('./routes/laporan');
 const adminRoutes = require('./routes/admin');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
@@ -34,34 +34,46 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+let seeded = false;
 async function seedDefaultAccounts() {
+  if (seeded) return;
   try {
-    const [rows] = await db.query('SELECT COUNT(*) AS total FROM pengguna');
-    if (rows[0].total > 0) return;
+    const [rows] = await db.query('SELECT COUNT(*)::int AS total FROM pengguna');
+    if (rows[0].total > 0) {
+      seeded = true;
+      return;
+    }
 
     await db.query(
       `INSERT INTO pengguna (username, email, password_hash, nama_lengkap, role, status) VALUES
        ('admin', 'admin@perpus.local', ?, 'Administrator Perpustakaan', 'admin', 'aktif'),
        ('pustakawan', 'pustakawan@perpus.local', ?, 'Pustakawan Utama', 'pustakawan', 'aktif'),
-       ('anggota', 'anggota@perpus.local', ?, 'Budi Santoso', 'anggota', 'aktif')`,
+       ('anggota', 'anggota@perpus.local', ?, 'Budi Santoso', 'anggota', 'aktif')
+       ON CONFLICT (username) DO NOTHING`,
       [hashPassword('admin123'), hashPassword('pustakawan123'), hashPassword('anggota123')]
     );
 
     const [anggotaUser] = await db.query("SELECT id FROM pengguna WHERE username = 'anggota' LIMIT 1");
     if (anggotaUser.length > 0) {
       await db.query(
-        `INSERT IGNORE INTO anggota (pengguna_id, kode_anggota, nama, email, no_hp, alamat, status)
-         VALUES (?, 'ANG-0001', 'Budi Santoso', 'anggota@perpus.local', '081234567890', 'Jl. Merdeka No. 1', 'aktif')`,
+        `INSERT INTO anggota (pengguna_id, kode_anggota, nama, email, no_hp, alamat, status)
+         VALUES (?, 'ANG-0001', 'Budi Santoso', 'anggota@perpus.local', '081234567890', 'Jl. Merdeka No. 1', 'aktif')
+         ON CONFLICT (kode_anggota) DO NOTHING`,
         [anggotaUser[0].id]
       );
     }
+    seeded = true;
     console.log('Akun demo default berhasil dibuat (admin/admin123, pustakawan/pustakawan123, anggota/anggota123).');
   } catch (err) {
-    console.warn('Lewati auto-seed akun (pastikan schema.sql sudah diimport):', err.message);
+    console.warn('Lewati auto-seed akun (pastikan schema_supabase.sql sudah dijalankan):', err.message);
   }
 }
 
-module.exports = app;
+// Jalankan auto-seed saat ada request pertama di Vercel
+app.use(async (req, res, next) => {
+  if (!seeded) await seedDefaultAccounts();
+  next();
+});
 
 if (require.main === module) {
   app.listen(PORT, '127.0.0.1', () => {
@@ -69,3 +81,5 @@ if (require.main === module) {
     seedDefaultAccounts();
   });
 }
+
+module.exports = app;

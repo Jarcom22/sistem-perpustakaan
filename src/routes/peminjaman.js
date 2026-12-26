@@ -1,13 +1,8 @@
 const express = require('express');
-const crypto = require('crypto');
 const db = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
-
-function generateKodePinjam() {
-  return `PJM-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-}
 
 // GET /api/peminjaman/riwayat-saya - Untuk Anggota melihat riwayat pinjamannya
 router.get('/riwayat-saya', requireAuth, async (req, res) => {
@@ -107,7 +102,7 @@ router.post('/ajukan', requireRole('anggota'), async (req, res) => {
     const aturan = aturanRows[0] || { maks_pinjam: 3, lama_pinjam_hari: 7 };
 
     const [aktifRows] = await conn.query(
-      "SELECT COUNT(*) AS total FROM peminjaman WHERE anggota_id = ? AND status = 'dipinjam'",
+      "SELECT COUNT(*)::int AS total FROM peminjaman WHERE anggota_id = ? AND status = 'dipinjam'",
       [anggota.id]
     );
     if (aktifRows[0].total >= aturan.maks_pinjam) {
@@ -118,7 +113,7 @@ router.post('/ajukan', requireRole('anggota'), async (req, res) => {
     }
 
     const [dendaRows] = await conn.query(
-      `SELECT COUNT(*) AS total FROM denda d
+      `SELECT COUNT(*)::int AS total FROM denda d
        JOIN peminjaman p ON d.peminjaman_id = p.id
        WHERE p.anggota_id = ? AND d.status_bayar = 'belum_lunas'`,
       [anggota.id]
@@ -137,10 +132,10 @@ router.post('/ajukan', requireRole('anggota'), async (req, res) => {
       return res.status(400).json({ error: 'Maaf, stok eksemplar buku ini sedang habis.' });
     }
 
-    const kodePinjam = generateKodePinjam();
+    const kodePinjam = `PJM-${Date.now().toString().slice(-6)}`;
     await conn.query(
       `INSERT INTO peminjaman (kode_pinjam, anggota_id, eksemplar_id, pustakawan_id, tanggal_pinjam, tanggal_jatuh_tempo, status)
-       VALUES (?, ?, ?, NULL, CURDATE(), DATE_ADD(CURDATE(), INTERVAL ? DAY), 'dipinjam')`,
+       VALUES (?, ?, ?, NULL, CURRENT_DATE, CURRENT_DATE + (? * INTERVAL '1 day'), 'dipinjam')`,
       [kodePinjam, anggota.id, eksRows[0].id, aturan.lama_pinjam_hari]
     );
 
@@ -170,11 +165,9 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
 
     await conn.beginTransaction();
 
-    // 1. Ambil aturan perpustakaan
     const [aturanRows] = await conn.query('SELECT * FROM aturan_perpustakaan WHERE id = 1');
     const aturan = aturanRows[0] || { maks_pinjam: 3, lama_pinjam_hari: 7 };
 
-    // 2. Cek status anggota
     const [anggotaRows] = await conn.query('SELECT * FROM anggota WHERE id = ?', [anggota_id]);
     if (anggotaRows.length === 0) {
       await conn.rollback();
@@ -185,9 +178,8 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
       return res.status(400).json({ error: 'Peminjaman ditolak: status anggota tidak aktif.' });
     }
 
-    // 3. Cek jumlah pinjaman aktif
     const [aktifRows] = await conn.query(
-      "SELECT COUNT(*) AS total FROM peminjaman WHERE anggota_id = ? AND status = 'dipinjam'",
+      "SELECT COUNT(*)::int AS total FROM peminjaman WHERE anggota_id = ? AND status = 'dipinjam'",
       [anggota_id]
     );
     if (aktifRows[0].total >= aturan.maks_pinjam) {
@@ -197,9 +189,8 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
       });
     }
 
-    // 4. Cek denda belum lunas
     const [dendaRows] = await conn.query(
-      `SELECT COUNT(*) AS total FROM denda d
+      `SELECT COUNT(*)::int AS total FROM denda d
        JOIN peminjaman p ON d.peminjaman_id = p.id
        WHERE p.anggota_id = ? AND d.status_bayar = 'belum_lunas'`,
       [anggota_id]
@@ -209,7 +200,6 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
       return res.status(400).json({ error: 'Peminjaman ditolak: anggota masih memiliki denda belum lunas.' });
     }
 
-    // 5. Cek status eksemplar
     const [eksemplarRows] = await conn.query('SELECT * FROM eksemplar WHERE id = ? FOR UPDATE', [eksemplar_id]);
     if (eksemplarRows.length === 0) {
       await conn.rollback();
@@ -220,11 +210,10 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
       return res.status(400).json({ error: 'Peminjaman ditolak: eksemplar sedang tidak tersedia.' });
     }
 
-    // 6. Simpan peminjaman & ubah status eksemplar jadi dipinjam
-    const kodePinjam = generateKodePinjam();
-    const [insertRes] = await conn.query(
+    const kodePinjam = `PJM-${Date.now().toString().slice(-6)}`;
+    const [insertRows] = await conn.query(
       `INSERT INTO peminjaman (kode_pinjam, anggota_id, eksemplar_id, pustakawan_id, tanggal_pinjam, tanggal_jatuh_tempo, status)
-       VALUES (?, ?, ?, ?, CURDATE(), DATE_ADD(CURDATE(), INTERVAL ? DAY), 'dipinjam')`,
+       VALUES (?, ?, ?, ?, CURRENT_DATE, CURRENT_DATE + (? * INTERVAL '1 day'), 'dipinjam') RETURNING id`,
       [kodePinjam, anggota_id, eksemplar_id, req.user.id, aturan.lama_pinjam_hari]
     );
 
@@ -238,7 +227,7 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
        JOIN eksemplar e ON p.eksemplar_id = e.id
        JOIN buku b ON e.buku_id = b.id
        WHERE p.id = ?`,
-      [insertRes.insertId]
+      [insertRows[0].id]
     );
 
     res.status(201).json({
@@ -260,14 +249,14 @@ router.post('/:id/perpanjang', requireRole('pustakawan', 'admin'), async (req, r
     const [aturanRows] = await db.query('SELECT lama_pinjam_hari FROM aturan_perpustakaan WHERE id = 1');
     const lamaHari = aturanRows[0]?.lama_pinjam_hari || 7;
 
-    const [result] = await db.query(
+    const [, meta] = await db.query(
       `UPDATE peminjaman
-       SET tanggal_jatuh_tempo = DATE_ADD(tanggal_jatuh_tempo, INTERVAL ? DAY)
+       SET tanggal_jatuh_tempo = tanggal_jatuh_tempo + (? * INTERVAL '1 day')
        WHERE id = ? AND status = 'dipinjam'`,
       [lamaHari, req.params.id]
     );
 
-    if (result.affectedRows === 0) {
+    if (meta.rowCount === 0) {
       return res.status(404).json({ error: 'Transaksi aktif tidak ditemukan.' });
     }
 

@@ -7,18 +7,25 @@ const router = express.Router();
 // GET /api/laporan - Ringkasan statistik & daftar denda/transaksi
 router.get('/', requireRole('pustakawan', 'admin'), async (req, res) => {
   try {
-    const [[bukuStat]] = await db.query('SELECT COUNT(*) AS total_judul FROM buku');
+    const [[bukuStat]] = await db.query('SELECT COUNT(*)::int AS total_judul FROM buku');
     const [[eksemplarStat]] = await db.query(
-      "SELECT COUNT(*) AS total_eksemplar, COUNT(*) FILTER (WHERE status = 'tersedia') AS tersedia, COUNT(*) FILTER (WHERE status = 'dipinjam') AS dipinjam FROM eksemplar"
+      `SELECT COUNT(*)::int AS total_eksemplar,
+              SUM(CASE WHEN status = 'tersedia' THEN 1 ELSE 0 END)::int AS tersedia,
+              SUM(CASE WHEN status = 'dipinjam' THEN 1 ELSE 0 END)::int AS dipinjam
+       FROM eksemplar`
     );
     const [[anggotaStat]] = await db.query(
-      "SELECT COUNT(*) AS total_anggota, COUNT(*) FILTER (WHERE status = 'aktif') AS aktif FROM anggota"
+      `SELECT COUNT(*)::int AS total_anggota,
+              SUM(CASE WHEN status = 'aktif' THEN 1 ELSE 0 END)::int AS aktif
+       FROM anggota`
     );
     const [[pinjamStat]] = await db.query(
-      "SELECT COUNT(*) AS total_transaksi, COUNT(*) FILTER (WHERE status = 'dipinjam') AS sedang_dipinjam FROM peminjaman"
+      `SELECT COUNT(*)::int AS total_transaksi,
+              SUM(CASE WHEN status = 'dipinjam' THEN 1 ELSE 0 END)::int AS sedang_dipinjam
+       FROM peminjaman`
     );
     const [[dendaStat]] = await db.query(
-      'SELECT COALESCE(SUM(total_denda), 0) AS total_denda FROM denda'
+      'SELECT COALESCE(SUM(total_denda), 0)::int AS total_denda FROM denda'
     );
 
     const [dendaList] = await db.query(

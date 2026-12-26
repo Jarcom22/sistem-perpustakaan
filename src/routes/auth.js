@@ -63,24 +63,25 @@ router.post('/register', async (req, res) => {
     await conn.beginTransaction();
     const passwordHash = hashPassword(password);
 
-    const [userRes] = await conn.query(
+    const [userRows] = await conn.query(
       `INSERT INTO pengguna (username, email, password_hash, nama_lengkap, role, status)
-       VALUES (?, ?, ?, ?, 'anggota', 'aktif')`,
+       VALUES (?, ?, ?, ?, 'anggota', 'aktif') RETURNING id`,
       [username.trim(), email.trim(), passwordHash, nama_lengkap.trim()]
     );
 
-    const kodeAnggota = `ANG-${String(userRes.insertId).padStart(4, '0')}`;
+    const userId = userRows[0].id;
+    const kodeAnggota = `ANG-${String(userId).padStart(4, '0')}`;
     await conn.query(
       `INSERT INTO anggota (pengguna_id, kode_anggota, nama, email, no_hp, alamat, status)
        VALUES (?, ?, ?, ?, ?, ?, 'aktif')`,
-      [userRes.insertId, kodeAnggota, nama_lengkap.trim(), email.trim(), no_hp.trim(), alamat.trim()]
+      [userId, kodeAnggota, nama_lengkap.trim(), email.trim(), no_hp.trim(), alamat.trim()]
     );
 
     await conn.commit();
     res.status(201).json({ message: 'Pendaftaran akun berhasil. Silakan login.' });
   } catch (err) {
     await conn.rollback();
-    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
+    if (err.code === '23505') {
       return res.status(409).json({ error: 'Username atau email sudah terdaftar.' });
     }
     console.error('Error POST /api/auth/register:', err);

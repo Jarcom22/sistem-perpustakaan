@@ -11,7 +11,7 @@ router.get('/', requireRole('pustakawan', 'admin'), async (req, res) => {
     const params = [];
     let where = '';
     if (q.trim()) {
-      where = 'WHERE kode_anggota LIKE ? OR nama LIKE ? OR email LIKE ?';
+      where = 'WHERE kode_anggota ILIKE ? OR nama ILIKE ? OR email ILIKE ?';
       const kw = `%${q.trim()}%`;
       params.push(kw, kw, kw);
     }
@@ -34,18 +34,14 @@ router.post('/', requireRole('pustakawan', 'admin'), async (req, res) => {
     if (!kode_anggota || !nama || !email) {
       return res.status(400).json({ error: 'Kode anggota, nama, dan email wajib diisi.' });
     }
-    if (!['aktif', 'nonaktif'].includes(status)) {
-      return res.status(400).json({ error: 'Status anggota tidak valid.' });
-    }
-    const [result] = await db.query(
+    const [rows] = await db.query(
       `INSERT INTO anggota (kode_anggota, nama, email, no_hp, alamat, status)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?) RETURNING *`,
       [kode_anggota.trim(), nama.trim(), email.trim(), no_hp.trim(), alamat.trim(), status]
     );
-    const [rows] = await db.query('SELECT * FROM anggota WHERE id = ?', [result.insertId]);
     res.status(201).json({ message: 'Anggota berhasil ditambahkan.', data: rows[0] });
   } catch (err) {
-    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
+    if (err.code === '23505') {
       return res.status(409).json({ error: 'Kode anggota sudah terdaftar.' });
     }
     console.error('Error POST /api/anggota:', err);
@@ -60,21 +56,17 @@ router.put('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
     if (!kode_anggota || !nama || !email) {
       return res.status(400).json({ error: 'Kode anggota, nama, dan email wajib diisi.' });
     }
-    if (!['aktif', 'nonaktif'].includes(status)) {
-      return res.status(400).json({ error: 'Status anggota tidak valid.' });
-    }
-    const [result] = await db.query(
+    const [rows] = await db.query(
       `UPDATE anggota SET kode_anggota = ?, nama = ?, email = ?, no_hp = ?, alamat = ?, status = ?
-       WHERE id = ?`,
+       WHERE id = ? RETURNING *`,
       [kode_anggota.trim(), nama.trim(), email.trim(), no_hp.trim(), alamat.trim(), status, req.params.id]
     );
-    if (result.affectedRows === 0) {
+    if (rows.length === 0) {
       return res.status(404).json({ error: 'Anggota tidak ditemukan.' });
     }
-    const [rows] = await db.query('SELECT * FROM anggota WHERE id = ?', [req.params.id]);
     res.json({ message: 'Data anggota berhasil diperbarui.', data: rows[0] });
   } catch (err) {
-    if ((err.code === 'ER_DUP_ENTRY' || err.code === '23505')) {
+    if (err.code === '23505') {
       return res.status(409).json({ error: 'Kode anggota sudah digunakan.' });
     }
     console.error('Error PUT /api/anggota/:id:', err);
@@ -85,8 +77,8 @@ router.put('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
 // DELETE /api/anggota/:id
 router.delete('/:id', requireRole('pustakawan', 'admin'), async (req, res) => {
   try {
-    const [result] = await db.query('DELETE FROM anggota WHERE id = ?', [req.params.id]);
-    if (result.affectedRows === 0) {
+    const [, meta] = await db.query('DELETE FROM anggota WHERE id = ?', [req.params.id]);
+    if (meta.rowCount === 0) {
       return res.status(404).json({ error: 'Anggota tidak ditemukan.' });
     }
     res.json({ message: 'Anggota berhasil dihapus.' });

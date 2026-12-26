@@ -1059,3 +1059,28 @@ showcaseCards.forEach((card, i) => {
 window.addEventListener('popstate', () => { if (!currentUser) applyPageMode(); });
 
 loadCurrentUser();
+
+// 3D button press feedback (mouse, touch, keyboard)
+document.addEventListener('pointerdown', (e) => {
+  const btn = e.target.closest('.btn');
+  if (btn && !btn.disabled) btn.classList.add('is-down');
+});
+['pointerup', 'pointercancel'].forEach((ev) => {
+  document.addEventListener(ev, () => {
+    document.querySelectorAll('.btn.is-down').forEach((b) => b.classList.remove('is-down'));
+  });
+});
+document.addEventListener('keydown', (e) => {
+  const btn = e.target.closest('.btn');
+  if (!btn || btn.disabled) return;
+  if (e.key === ' ' && !e.repeat) btn.classList.add('is-down');
+  if (e.key === 'Enter' && !e.repeat) {
+    btn.classList.add('is-down');
+    setTimeout(() => btn.classList.remove('is-down'), 110);
+  }
+});
+document.addEventListener('keyup', (e) => {
+  if (e.key === ' ') {
+    document.querySelectorAll('.btn.is-down').forEach((b) => b.classList.remove('is-down'));
+  }
+});
